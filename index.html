@@ -1,0 +1,3486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Script do MathJax no <head> -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    
+    <title>Nivelamento - Quimica Nivel 1 - Unidade 4</title>
+
+    <style>
+         /* Global styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .titulo-programa {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .titulo-materia {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 133px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .subtitulo-professor {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 59px;
+            color: #0058B4;
+            font-weight: lighter;
+        }
+
+        .titulo-unidade {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 60px;
+        }
+
+        .titulo-saiba-mais {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 70px;
+        }
+        /* Estilização de Bebas Neue FIM */
+
+
+        /* Estilização de Roboto INICIO */
+        .peso-1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 45px;
+        }
+
+        .texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 35px;
+        }
+
+        .sub-texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .titulo-box {
+            font-family: 'Roboto', sans-serif;
+            font-size: 32px;
+        }
+
+        .fonte {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .citacao {
+            font-family: 'Roboto', sans-serif;
+            font-size: 30px;
+            font-style: italic;
+        }
+        /* Estilização de Roboto FIM */
+
+        /* Navbar styles INICIO */
+        .navbar {
+            background-color: #9F43BE;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            position: -webkit-sticky; /* Para navegadores antigos */
+            position: sticky; /* Para manter no topo durante o scroll */
+            top: 0; /* Faz com que a navbar fique no topo */
+            z-index: 10; /* Garante que o menu fique acima de outros elementos */
+            transition: background-color 0.3s ease; /* Transição suave para o efeito */
+        }
+
+        .navbar .logo img {
+            height: 50px;/* Ajuste conforme necessário */
+            width: auto;
+        }
+
+        .navbar .menu-toggle {
+            cursor: pointer;
+            font-size: 1.5em;
+            display: block;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            background-color: #9f43be;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 200px;
+            height: auto;
+            border-radius: 5px;
+            z-index: 10; /* Garante que o menu esteja acima de outros elementos */
+        }
+
+        .navbar ul.show {
+            display: flex;
+        }
+
+        .navbar ul li {
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .navbar ul li a:hover {
+            color: #003974; /* Cor ao passar o mouse */
+        }
+        .navbar .menu-toggle i:last-child {
+            display: none; /* Esconde o ícone de fechar inicialmente */
+        }
+        
+
+         /* Navbar styles FIM */
+
+        /* Titulo styles INICIO */
+        .titulo-intro {
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .titulo-intro h1 {
+            margin: 0;
+            padding: 15px;
+        }
+        /* Titulo styles FIM */
+
+        /* Estilo da Capa do Livro INICIO*/
+        .capa-livro {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; /* Para evitar que o pseudoelemento saia do container */
+            border-top: 3px solid #003974;
+            border-bottom: 3px solid #003974;
+        }
+
+        .capa-livro::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://res.cloudinary.com/di4ria1pf/image/upload/v1761845452/207385370_m_qovbgr.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.40; /* Controle da opacidade */
+            z-index: -1; /* Coloca o background atrás do conteúdo */
+        }
+
+        
+
+        .capa-livro .conteudo-capa {
+            text-align: center;
+            color: white;
+            padding: 20px; /* Espaço interno para o texto */
+        }
+
+        .capa-livro .titulo-materia {
+            font-size: 80px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 0;
+        }
+
+        .capa-livro .subtitulo-professor {
+            font-size: 40px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 10px 0 0;
+        }
+        /* Estilo da Capa do Livro FIM*/
+
+        /* Barra Superior */
+        .barra-superior {
+            background-color: #015A42; /* Cor verde escuro */
+            width: 100%;
+            padding: 15px 15px;
+            text-align: center;
+            box-sizing: border-box; /* Inclui padding e bordas no cálculo da largura */
+            overflow-x: hidden; /* Previne rolagem horizontal */
+        }
+
+        .barra-superior .titulo-barra {
+            font-family: 'Bebas Neue', cursive;
+            color: #FFF; /* Cor branca */
+            font-size: 50px;
+            font-weight: lighter;
+            margin: 0;
+        }
+
+        /* Conteúdo da Introdução */
+        .introducao {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden; /* Impede rolagem horizontal */
+        }
+        
+        .introducao .titulo-introducao {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #015A42; /* Cor verde */
+            margin: 10px auto 10px auto;
+        }
+
+        .introducao .caixa-texto {
+            width: 100%;
+            background-color: #E2F4EB; /* Verde mais claro */
+            padding: 64px 0;
+        }
+                /* Conteúdo centralizado dentro da faixa */
+        .introducao .conteudo-centralizado {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Parágrafos da introdução */
+        .introducao .conteudo-centralizado p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            text-align: justify;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVIDADE SEÇÕES ACIMA*/
+        /* Capa do Livro - Responsividade */
+        @media (max-width: 768px) {
+            .capa-livro {
+                height: 70vh; /* Reduz a altura da capa */
+            }
+            .capa-livro::before {
+                background-position: center center; /* centraliza melhor no mobile */
+            }
+            .capa-livro .titulo-materia {
+                font-size: 40px; /* Reduz o tamanho do título */
+            }
+
+            .capa-livro .subtitulo-professor {
+                font-size: 24px; /* Reduz o tamanho do subtítulo */
+            }
+            .capa-livro .titulo-programa {
+                font-size: 18px;
+            }
+            .capa-livro .conteudo-capa {
+                padding: 15px; /* Ajusta o padding para telas menores */
+            }
+        }   
+            /* Seção Introdução - Responsividade */
+        @media (max-width: 768px) {
+            .barra-superior {
+                padding: 10px; /* Reduz o padding da barra */
+            }
+
+            .barra-superior .titulo-barra {
+                font-size: 1.6rem;
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 30px;
+                text-align: left;
+            }
+
+            .introducao .titulo-introducao {
+                font-size: 2.8rem; /* Reduz o tamanho do título da introdução */
+                margin-top: 20px; /* Ajusta o espaçamento superior */
+            }
+
+            .introducao .caixa-texto {
+                padding: 20px; /* Reduz o padding da caixa de texto */
+                width: 100%; /* Ajusta a largura da caixa */
+            }
+
+            .introducao .caixa-texto p {
+                font-size: 1rem; /* Reduz o tamanho do texto */
+                line-height: 1.4;
+                margin-bottom: 10px; /* Ajusta a margem entre os parágrafos */
+            }
+            .introducao .conteudo-centralizado {
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 40px;
+            }
+        }
+        /* Responsividade para o título da seção de Programa */
+        @media (max-width: 768px) {
+            .titulo-programa {
+                font-size: 50px; /* Ajuste do tamanho do título */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-programa {
+                font-size: 35px; /* Ajuste para telas muito pequenas */
+            }
+        }
+
+        /* Estilo base da seção */
+        .secao1 .conteudo-secao {
+            width: 100% !important;
+            padding: 64px 0 !important; /* padding vertical conforme solicitado */
+            box-sizing: border-box !important;
+        }
+        .secao1 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .secao1 .tabs-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        /* Estilo base da seção */
+        .secao1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #9f43be11;
+            padding: 20px;
+        }
+        .secao1 .outer-container-alt {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao1 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao1 .faixa-verde {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao1 .faixa-verde .titulo-secao {
+            font-size: 25px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao1 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao1 p {
+            font-size: 19px;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;    
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 1rem;
+            }
+            .secao1 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 0.95rem;
+            }
+        }
+        /* Estilo base da seção */
+        .secao2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #fff;
+        }
+        .secao2 .conteudo-secao {
+            width: 100%;
+            padding: 64px 0;
+            box-sizing: border-box;
+        }
+        .secao2 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 10px auto;
+        }
+       .secao2 .outer-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao2 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao2 .faixa-verde {
+            width: 100%;
+            background-color: #fff;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao2 .faixa-verde .titulo-secao {
+            font-size: 25px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao2 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #3a95a6; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao2 p {
+            font-size: 19px;
+            font-family: 'Roboto', sans-serif;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;
+                 
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 30px;
+            }
+
+            .secao2 p {
+                font-size: 1rem;
+            }
+            .secao2 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 24px;
+            }
+
+            .secao2 p {
+                font-size: 0.95rem;
+            }
+        }
+
+         /* Acordeon styles */
+        .acordeon-container {
+            margin-top: 20px;
+            width: 90%; /* Ajuste de largura */
+            max-width: 800px; /* Limite máximo */
+        }
+
+        .acordeon {
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .acordeon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #3a95a6;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .acordeon-headerb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #015A42;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerc {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #9F43BE;
+            color: #FFF;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #134969; /* exemplo: laranja suave */
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-content {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #3a95a6;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentb {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #015A42;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentc {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #9F43BE;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentd {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; 
+            border: 2px solid #134969; /* mesma cor da header para consistência */
+            border-radius: 0 0 10px 10px; 
+        }
+
+        .acordeon-content p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentb p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc h4 {
+            text-align: center;
+
+        }
+        .acordeon-contentd p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .tituloacordeonverde{
+            color: #015A42;
+        }
+            /* Estilo do ícone da seta */
+        .acordeon-icon {
+            font-size: 40px;
+            transition: transform 0.3s ease; /* Para rotação suave */
+        }
+            
+            /* Rotação da seta para cima */
+        .acordeon-header.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerb.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerc.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+                /* Ícone giratório */
+        .acordeon-headerd.active .acordeon-icon {
+            transform: rotate(180deg);
+        }
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .acordeon-header {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerb {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+
+            .acordeon-headerc {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerd {
+                font-size: 20px;
+                padding: 12px;
+            }
+
+            .acordeon-contentd {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd p {
+                margin: 15px;
+            }
+        }
+        /* Responsividade para telas menores ainda (480px) */
+        @media (max-width: 480px) {
+            .acordeon-header {
+                font-size: 16px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+            .acordeon-headerb {
+                font-size: 16px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+
+            .acordeon-headerc {
+                font-size: 14px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 1rem;
+            }
+            .acordeon-headerd {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .acordeon-contentd p {
+                margin: 10px;
+                font-size: 19px;
+            }
+        }
+            /* Acordeon styles FIM */
+
+            /* ===== ESTRUTURA DA CAIXA ===== */
+        .caixa-dupla {
+            position: relative;
+            display: inline-block;
+            max-width: 650px;
+            width: 80%;
+        }
+
+        /* Fundo verde atrás */
+        .caixa-dupla::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            width: 100%;
+            height: 100%;
+            background-color: #015A42;
+            border-radius: 12px;
+            z-index: 0;
+        }
+
+        /* Caixa frontal */
+        .caixa-conteudo {
+            position: relative;
+            background-color: rgba(230, 242, 238, 0.815); /* leve transparência */
+            border: 2px solid #015A42;
+            border-radius: 12px;
+            padding: 52px 60px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: normal;
+            z-index: 1;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            transform: translate(3px, 3px); /* deslocamento diagonal */
+        }
+
+        /* ===== VERSÃO DESKTOP (padrão) ===== */
+        @media (min-width: 992px) {
+        .caixa-conteudo {
+            max-width: 600px;
+            padding: 22px 48px;
+            font-size: 0.9rem;
+        }
+
+        .caixa-dupla::before {
+            top: 8px;
+            left: 8px;
+            border-radius: 14px;
+        }
+        }
+
+        /* ===== RESPONSIVO PARA TABLETS ===== */
+        @media (max-width: 768px) {
+        .caixa-conteudo {
+            padding: 16px 28px;
+            font-size: 0.95rem;
+        }
+
+        .caixa-dupla::before {
+            top: 6px;
+            left: 6px;
+        }
+        }
+
+        /* ===== RESPONSIVO PARA CELULARES ===== */
+        @media (max-width: 480px) {
+        .caixa-conteudo {
+            padding: 12px 20px;
+            font-size: 0.9rem;
+        }
+
+        .caixa-dupla::before {
+            top: 4px;
+            left: 4px;
+        }
+        }
+
+         /* Título centralizado fora do container */
+        .titulo-figura-central {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            font-weight: normal;
+            margin: 20px auto 15px auto;
+        }
+
+        .titulo-figura-central .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        .titulo-figura-central .figura::after {
+            content: " ";
+            white-space: pre;
+        }
+
+        /* Bloco de figura simples (sem borda e sem fundo) */
+        .bloco-figura-simples {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0;
+            background: none;
+            border: none;
+            text-align: center;
+        }
+
+        /* Imagem centralizada */
+        .bloco-figura-simples .figura-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .bloco-figura-simples .figura-container img {
+            max-width: 55%;
+            height: auto;
+            display: block;
+        }
+
+        /* Fonte abaixo da imagem */
+        .bloco-figura-simples .fonte-imagem {
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+            margin: 5px auto 12px auto;
+            max-width: 90%;
+        }
+
+        /* Descrição mais larga */
+        .bloco-figura-simples .descricao-figura-larga {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.8;
+            max-width: 95%;
+            margin: 0 auto;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .titulo-figura-central {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            .bloco-figura-simples .descricao-figura-larga {
+                font-size: 13px;
+                max-width: 100%;
+            }
+        }
+
+        .slider-texto-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            border: 2px solid #3a95a6;
+            padding: 20px 30px;
+            box-sizing: border-box;
+            overflow: hidden;
+            background-color: #FFF;
+            border-radius: 8px;
+        }
+        .slider-texto-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .slide-texto {
+            display: none;
+            flex-shrink: 0;
+            width: 100%;
+            text-align: center;
+            word-break: keep-all;
+            white-space: normal;
+            
+        }
+
+        .slide-texto.ativo {
+            display: block;
+        }
+
+        /* Container de imagens dentro do slide */
+        .slide-imagens {
+            display: flex;
+            flex-direction: column; /* padrão: empilha vertical */
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px; /* espaçamento interno para não colar nas bordas */
+            box-sizing: border-box;
+        }
+                /* Apenas para slides com imagens maiores */
+        .slide-com-imagens-maiores .slider-img {
+            max-width: 400px;  /* aumenta o tamanho */
+            max-height: 400px;
+        }
+                /* Apenas para slides com imagens maiores */
+        .slide-com-tres-imagens .slider-img {
+            max-width: 300px;  /* aumenta o tamanho */
+            max-height: 300px;
+        }
+
+        /* Responsividade: telas menores empilham colunas */
+        @media (max-width: 768px) {
+                        /* Apenas para slides com imagens maiores */
+            .slide-com-imagens-maiores .slider-img {
+                max-width: 200px;  /* aumenta o tamanho */
+                max-height: 200px;
+            }
+                /* Apenas para slides com imagens maiores */
+            .slide-com-tres-imagens .slider-img {
+                max-width: 150px;  /* aumenta o tamanho */
+                max-height: 150px;
+            }
+        }
+
+        /* Apenas slides que possuem colunas */
+        .slide-imagens.colunas {
+            display: flex;
+            flex-direction: row; /* colunas lado a lado */
+            justify-content: center; /* centraliza colunas no slide */
+            gap: 20px; /* espaço entre colunas */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* Colunas individuais */
+        .coluna-imagem {
+            display: flex;
+            flex-direction: column; /* empilha imagens dentro da coluna */
+            gap: 10px; /* espaço entre imagens */
+            align-items: center; /* centraliza horizontalmente */
+            justify-content: center; /* centraliza verticalmente dentro da coluna */
+            flex: 1; /* cada coluna ocupa largura proporcional igual */
+        }
+
+        /* Responsividade: telas menores empilham colunas */
+        @media (max-width: 768px) {
+            .slide-imagens.colunas {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        /* Imagens zoomable pequenas */
+        .slider-img {
+            max-width: 250px; /* ajuste o tamanho desejado */
+            max-height: 250px;
+            cursor: pointer; /* indica que pode ser clicada */
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .slider-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .titulo-texto {
+            color: #b9e5a9;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-family: 'Roboto', sans-serif;
+            width: 100%;
+        }
+
+        .conteudo-texto {
+            font-size: 16px !important;
+            color: #333 !important;
+            font-family: 'Roboto', sans-serif !important;
+            width: 100%;
+            margin: 0 auto;
+            word-break: normal;
+            white-space: normal;
+            text-align: center !important;
+        }
+        .titulo-texto,
+        .conteudo-texto {
+            word-break: break-word;
+            white-space: normal;
+        }
+        .seta-texto {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            border: none;
+            font-size: 30px;
+            color: #3a95a6;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .seta-texto.esquerda {
+            left: 0;
+        }
+
+        .seta-texto.direita {
+            right: 0;
+        }
+
+    @media (max-width: 768px) {
+        .titulo-texto {
+            font-size: 20px;
+        }
+
+        .conteudo-texto {
+            font-size: 18px;
+        }
+
+        .seta-texto {
+            font-size: 24px;
+        }
+    }
+        .slider-texto-indicadores {
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .dot-texto {
+            height: 12px;
+            width: 12px;
+            margin: 0 6px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot-texto.ativo {
+            background-color: #3a95a6;
+        }
+        /* ------------------- */
+        /* TEMAS DE COR        */
+        /* ------------------- */
+
+        /* Tema verde */
+        .tema-verde {
+            border-color: #92d678;
+        }
+        .tema-verdeborda {
+            border-color: #015A42 !important;
+        }
+        .tema-verde .seta-texto {
+            color: #92d678;
+        }
+        .tema-verde .dot-texto.ativo {
+            background-color: #92d678;
+        }
+
+        /* Tema roxo */
+        .tema-roxo {
+            border-color: #015A42;
+        }
+        .tema-roxo .seta-texto {
+            color: #015A42;
+        }
+        .tema-roxo .dot-texto.ativo {
+            background-color: #015A42;
+        }
+
+        /* Tema roxo */
+        .tema-green {
+            border-color: #9F43BE;
+        }
+        .tema-green .seta-texto {
+            color: #9F43BE;
+        }
+        .tema-green .dot-texto.ativo {
+            background-color: #9F43BE;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .seta-texto { font-size: 24px; }
+            .conteudo-texto { font-size: 18px; }
+        }
+
+        .quadro-problema {
+            max-width: 800px;
+            width: 95%; /* adapta o quadro à tela menor */
+            margin: 20px auto;
+            border: 2px solid #015A42;
+            border-radius: 10px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            box-sizing: border-box;
+        }
+
+        .quadro-problema .topo {
+            background-color: #ffffff;
+            padding: 10px;
+            
+        }
+
+        .quadro-problema .resolucao {
+            background-color: #E2F4EB;
+            padding: 10px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .quadro-problema h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .quadro-problema p {
+            line-height: 1.6;
+            font-size: 16px;
+            margin: 20px auto;
+        }
+
+        .quadro-problema code {
+            background-color: #d9f0e1;
+            padding: 2px 4px;
+            border-radius: 20px;
+            font-family: monospace;
+        }
+        /* Estilos para cálculos matemáticos extensos */
+        .math-equation-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin: 10px 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .math-equation-container mjx-container {
+            min-width: fit-content;
+        }
+
+        /* Scroll personalizado para equações */
+        .math-equation-container::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .math-equation-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .math-equation-container::-webkit-scrollbar-thumb {
+            background: #9F43BE;
+            border-radius: 3px;
+        }
+
+        .math-equation-container::-webkit-scrollbar-thumb:hover {
+            background: #8a32a9;
+        }
+
+        /* Ajustes responsivos */
+        @media (max-width: 768px) {
+            .math-equation-container {
+                padding: 8px 0;
+                margin: 8px 0;
+            }
+            
+            .resolucao p {
+                font-size: 0.95rem;
+                line-height: 1.4;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .math-equation-container {
+                padding: 6px 0;
+                margin: 6px 0;
+            }
+            
+            .resolucao p {
+                font-size: 0.9rem;
+            }
+        }
+        .figura-container-reduzida {
+            text-align: center; /* centraliza a imagem */
+            margin: 15px 0; /* espaço acima e abaixo da imagem */
+        }
+
+        .figura-container-reduzida img {
+            max-width: 85%; /* imagem ocupa a largura total no mobile */
+            height: auto; /* mantém proporção */
+            border-radius: 4px; /* opcional, suaviza bordas */
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .quadro-problema {
+                width: 90%;
+                font-size: 15px;
+            }
+
+            .quadro-problema p {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .figura-container-reduzida img {
+                max-width: 100%; /* imagem se ajusta completamente */
+            }
+
+            .quadro-problema .resolucao {
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quadro-problema {
+                width: 95%;
+                border-width: 1.5px;
+            }
+
+            .quadro-problema p {
+                font-size: 14px;
+            }
+
+            .figura-container-reduzida img {
+                max-width: 100%;
+            }
+        }
+        .resolucao .item-recuado {
+            display: block;
+            padding-left: 25px !important;
+            position: relative;
+        }
+
+        .resolucao .item-recuado::before {
+            position: absolute;
+            left: 10px;   /* posição do ponto */
+            top: 0;
+            font-weight: bold;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            overflow: hidden;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* garante que se ajuste à tela inicialmente */
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+        }
+        .lightbox-hint {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.8;
+            font-family: sans-serif;
+            text-align: center;
+            animation: fadeOut 4s forwards; /* some sozinho */
+        }
+        .zoomable {
+            cursor: zoom-in; /* ícone de lupa ao passar o mouse */
+            transition: transform 0.2s ease;
+        }
+
+        .zoomable:hover {
+            transform: scale(1.02); /* leve efeito de destaque no hover */
+        }
+        @keyframes fadeOut {
+            0% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+                /* Animação suave */
+                @keyframes zoomIn {
+                    from { transform: scale(0.7); opacity: 0; }
+                    to { transform: scale(1); opacity: 1; }
+                }
+
+        
+
+        .play-icon {
+            display: flex; /* Flexbox para centralizar o conteúdo */
+            justify-content: center;
+            align-items: center;
+            background-color: #015A42; /* Fundo verde */
+            color: #FFF; /* Ícone branco */
+            width: 90px; /* Largura do botão */
+            height: 55px; /* Altura do botão */
+            border-radius: 13px;
+            font-size: 40px; /* Tamanho do ícone */
+            cursor: pointer; /* Cursor de clique */
+            transition: transform 0.3s ease; /* Efeito de transição */
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1); /* Aumenta levemente no hover */
+        }
+                /* Responsividade - Ajuste para telas menores */
+        @media (max-width: 768px) {
+            .play-icon {
+                width: 60px; /* Diminui a largura */
+                height: 40px; /* Diminui a altura */
+                font-size: 25px; /* Diminui o tamanho do ícone */
+            }
+        }
+        /* Modal - Oculto por padrão */
+        .video-modal {
+            display: none; /* Inicialmente o modal está oculto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro transparente */
+            z-index: 1000; /* Garantir que o modal fique acima de outros conteúdos */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Conteúdo do modal (onde ficará o vídeo) */
+        .video-content {
+            position: relative;
+            background-color: #015A42;
+            border-radius: 10px;
+            padding: 20px;
+        }
+         
+        /* Responsividade - Ajustes para dispositivos móveis */
+        @media (max-width: 768px) {
+            .video-content {
+                max-width: 100%; /* Maximize a largura do modal no mobile */
+                padding: 10px;
+            }
+
+            .video-content iframe {
+                width: 100%; /* O iframe ocupará toda a largura disponível */
+                height: 56.25vw; /* Isso mantém a proporção de 16:9 */
+                max-height: 80vh; /* Evita que o vídeo ultrapasse a tela */
+                border-radius: 10px;
+            }
+        }
+
+        /* Botão de fechar */
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 40px;
+            color: #FFF;
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .close-btn:hover {
+            transform: scale(1.2); /* Aumenta levemente no hover */
+            color: #FF0000; /* Muda a cor para vermelho no hover */
+        }
+                /* Container */
+        .video-play-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        /* Botão circular */
+        .video-play-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #017A5A, #015A42); /* Gradiente verde */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            color: #FFF;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            font-size: 55px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        /* Efeito pulsante */
+        .video-play-btn::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(1,90,66,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .video-play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Texto abaixo */
+        .video-play-text {
+            margin-top: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #015A42;
+            font-weight: 600;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .video-play-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .video-play-btn::after {
+                width: 85px;
+                height: 85px;
+            }
+
+            .video-play-text {
+                font-size: 14px;
+            }
+        }
+
+        .link-sim {
+            color: #000;              /* texto preto */
+            text-decoration: none;    /* remove o sublinhado */
+            cursor: pointer;          /* indica que é clicável */
+        }
+
+        .link-sim:hover {
+            text-decoration: underline; /* opcional — mostra sublinhado só ao passar o mouse */
+        }
+
+        .download-section {
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+            .download-btn {
+                background-color: #9F43BE;
+                color: white;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 10px 15px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+                font-weight: bold;
+                margin-top: 80px;
+            }
+
+            .download-btn i {
+                font-size: 18px;
+            }
+
+            .download-btn:hover {
+                background-color: #7D3598;
+            }
+                /* ===== Seções de Conclusão e Referências ===== */
+        .conclusao, .referencias {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .conclusao {
+            background-color: #E2F4EB; /* fundo suave */
+        }
+
+        .referencias {
+            background-color: #FFF;
+            border-top: 3px solid #015A42;
+            border-bottom: 3px solid #015A42;
+        }
+
+        /* Títulos */
+        .titulo-conclusao, .titulo-referencias {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #015A42;
+            margin: 10px auto 20px auto;
+            text-align: left; /* garante centralização em desktop */
+        }
+
+        /* Caixas de texto */
+        .conclusao .caixa-texto, 
+        .referencias .caixa-texto {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Parágrafos */
+        .conclusao .caixa-texto p,
+        .referencias .caixa-texto p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Cores de texto diferentes */
+        .conclusao .caixa-texto p {
+            color: #333;
+        }
+        .referencias .caixa-texto p {
+            color: #000;
+        }
+
+        /* Links em referências */
+        .referencias .caixa-texto a {
+            word-break: break-all;
+            color: #015A42;
+            text-decoration: underline;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .titulo-conclusao, .titulo-referencias {
+                font-size: 2rem;
+            }
+            .conclusao .caixa-texto p,
+            .referencias .caixa-texto p {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+            .conclusao .caixa-texto, 
+            .referencias .caixa-texto {
+                max-width: 95%;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-conclusao, .titulo-referencias {
+                font-size: 1.8rem;
+            }
+            .conclusao .caixa-texto, 
+            .referencias .caixa-texto {
+                max-width: 100%;
+                padding: 10px;
+            }
+        }
+
+        /* Estilização do rodapé */
+        .footer {
+            border-top: 3px solid #015A42; /* Borda superior */
+            background-color: #FFFFFF; /* Fundo branco */
+            text-align: center; /* Centralizar texto */
+            padding: 15px 0; /* Espaçamento interno */
+            box-sizing: border-box; /* Inclui padding nas dimensões */
+        }
+
+        .footer p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #015A42; /* Cor do texto */
+            margin: 0; /* Remove espaçamento externo */
+        }
+        /* Texto descritivo */
+        .footer .fonte-menor {
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            color: #555; /* Cor neutra */
+            line-height: 1.5; /* Espaçamento entre linhas */
+            display: block; /* Garante quebra para nova linha */
+            margin-top: 10px; /* Espaço entre o texto e o divisor */
+        }
+                /* Divisor */
+        .footer-divider {
+            border: none; /* Remove borda padrão */
+            height: 1px; /* Altura da linha */
+            background-color: #015A42; /* Cor da linha */
+            margin: 10px auto; /* Espaçamento vertical */
+            width: 80%; /* Define a largura do divisor */
+            opacity: 0.5; /* Reduz opacidade para suavizar */
+        }
+                /* Ajustes do rodapé para mobile */
+        @media (max-width: 480px) {
+            .footer p {
+                font-size: 15px; /* Ajusta o tamanho da fonte */
+            }
+            .footer .fonte-menor {
+                font-size: 12px; /* Reduz tamanho da fonte */
+                line-height: 1.4; /* Ajusta o espaçamento */
+            }
+            .footer-divider {
+                width: 100%; /* Ajusta largura do divisor no mobile */
+            }
+        }
+        .logo-final {
+            background-color: #b9e5a92c;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid #015A42;
+        }
+
+        .logo-final img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+        }
+        /* Nova seção com os títulos ocupando a tela inteira */
+        .ficha-titulos {
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .ficha-titulos h2,
+        .ficha-titulos h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-weight: lighter;
+            font-size: 40px;
+            color: #0058B4;
+            margin: 10px 0;
+        }
+
+        /* Mantemos a ficha técnica como estava */
+        .ficha-tecnica {
+            background-color: #FFF;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+        }
+
+        .ficha-tecnica p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 15px auto;
+            max-width: 700px;
+        }
+
+        .ficha-tecnica strong {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .paragraforeduzido {
+            font-size: 14px;
+        }
+        /* wrapper: por padrão visível; no mobile vira rolável */
+        .math-mobile-scroll {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+        overflow-x: visible;              /* padrão desktop */
+        -webkit-overflow-scrolling: auto;
+        }
+
+        /* aparência do badge (desktop preservado) */
+        .math-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border: 2px solid #015A42;
+        border-radius: 10px;
+        background: #fff;
+        box-sizing: border-box;
+        }
+
+        /* --- MOBILE: ativa rolagem e força nowrap dentro do wrapper --- */
+        @media (max-width: 600px) {
+        .math-mobile-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 0 0.5rem;
+        }
+
+        /* badge em uma só linha para rolagem */
+        .math-mobile-scroll .math-badge {
+            white-space: nowrap !important;
+            display: inline-block !important;
+            min-width: max-content !important;
+            max-width: none !important;
+        }
+
+        /* FORÇAR os elementos que MathJax cria a respeitarem nowrap e não limitarem a largura.
+            Isso usa selectors para v2/v3 e aplica !important para garantir prioridade. */
+        .math-mobile-scroll .MathJax,
+        .math-mobile-scroll mjx-container,
+        .math-mobile-scroll .mjx-chtml,
+        .math-mobile-scroll .MathJax_SVG,
+        .math-mobile-scroll .MathJax_Display,
+        .math-mobile-scroll .MathJax_Preview {
+            display: inline-block !important;
+            white-space: nowrap !important;
+            max-width: none !important;
+            overflow: visible !important;
+        }
+
+        /* conforto visual: scrollbar pequena (apenas em WebKit) */
+        .math-mobile-scroll::-webkit-scrollbar { height: 8px; }
+        .math-mobile-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.18);
+            border-radius: 6px;
+        }
+        }
+
+          /* Wrapper universal para expressões longas */
+        .math-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px; /* espaço para o scroll no mobile */
+        }
+
+        /* Impede MathJax de estourar o container */
+        .math-wrapper mjx-container {
+            display: inline-block;
+            max-width: 100%;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://drive.google.com/thumbnail?id=1iZTd5_tOqqVTFtrgbqdKazN1J1Yk-PuE" alt="Logo">
+        </div>
+        <div class="menu-toggle">
+            <i class="bx bx-menu"></i>
+            <i class="bx bx-x" style="display: none;"></i> <!-- Ícone de fechar menu -->
+        </div>
+        <ul>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#secao1">Tópico 1</a></li>
+            <li><a href="#secao2">Tópico 2</a></li>
+            <li><a href="#secao3">Tópico 3</a></li>
+            <li><a href="#secao4">Tópico 4</a></li>
+            <li><a href="#secao5">Tópico 5</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#conclusao">Conclusão</a></li>
+            <li><a href="#referencias">Refs Bibliográficas</a></li>
+        </ul>
+    </div>
+    
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    <!-- Capa do Livro -->
+    <section id="capa-livro" class="capa-livro">
+        <div class="borda superior"></div>
+        <div class="conteudo-capa">
+            <h1 class="titulo-programa">PROGRAMA DE ATUALIZAÇÃO em fundamentos da</h1>
+            <h1 class="titulo-materia">QUÍMICA - NÍVEL 1</h1>
+            <h2 class="subtitulo-professor">Profª Monica Tais Siqueira D'Amelio Felippe</h2>
+        </div>
+        <div class="borda inferior"></div>
+    </section>
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    
+    <!-- Seção Introdução -->
+    <section id="introducao" class="introducao">
+        <!-- Barra Superior -->
+        <div class="barra-superior">
+            <h1 class="titulo-barra">UNIDADE 4 | TABELA PERIÓDICA</h1>
+        </div>
+    
+        <!-- Conteúdo -->
+        <div class="caixa-texto">
+            <div class="conteudo-centralizado">
+                <h1 class="titulo-introducao">INTRODUÇÃO</h1>
+                <p>
+                    Você já se deparou com aquela tabela cheia de símbolos e números na parede do laboratório ou nas
+                    páginas do seu livro de Química? Pois bem, é hora de entender melhor o que ela representa e como
+                    pode ser útil em várias situações. A Tabela Periódica não é apenas uma lista de elementos, ela organiza
+                    informações valiosas sobre as propriedades dos átomos, suas relações e comportamentos. Ao longo desta
+                    unidade, vamos conversar sobre como ela foi construída, por que certos elementos estão agrupados, e o
+                    que isso nos permite prever ou interpretar.
+                </p>
+                <p>
+                    Pode parecer muita coisa de início, mas cada parte da tabela tem uma lógica, e quando você compreende
+                    essa lógica, tudo começa a fazer mais sentido. Vamos observar as famílias, os períodos, a distribuição
+                    eletrônica e as propriedades que variam conforme a posição do elemento. A proposta aqui é tornar esse
+                    conteúdo mais próximo, mais acessível, para que você se sinta confortável usando a Tabela Periódica
+                    como uma ferramenta confiável, não apenas como um quadro para decorar.
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="secao1" id="secao1">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                1. EVOLUÇÃO DA TABELA PERIÓDICA
+            </h1>
+        </div>
+        <p>
+            Quando precisamos da informação de um número atômico ou da massa dos elementos químicos, a
+            primeira imagem que nos vem à mente é a <b>Tabela Periódica</b>. Ela é muito útil e necessária para o estudo
+            químico, cinético, de reações etc. Mas, você já parou para pensar em como essa tabela foi organizada?
+        </p>
+        <p>
+            Após a descoberta dos átomos e identificação dos elementos químicos, surgiu a necessidade de organizar
+            toda essa informação. Várias foram as tentativas (Lira, s.d.). Clique nos botões para conhecer essa linha
+            do tempo:
+        </p>
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1829 - TRÍADE DOS ELEMENTOS QUÍMICOS
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        A primeira tentativa ocorreu em 1829, por Johann Wolfgang Döbereiner que percebeu que
+                        o Flúor, o Bromo e o Cloro tinham características semelhantes e que a massa atômica
+                        do Bromo era a média aritmética do Flúor e do Cloro. Assim, Döbereiner determinou a
+                        Tríade dos elementos químicos, que consiste em organizar os elementos químicos com
+                        características semelhantes em tríades, de forma que o elemento central tivesse a média
+                        aritmética das massas dos outros dois elementos. Desse modo, ele conseguiu formar
+                        mais algumas tríades: Cálcio, Estrôncio e Bário; Lítio, Sódio e Potássio; Ferro, Cobalto e
+                        Níquel; Fósforo, Arsênio e Antimônio; Enxofre, Selênio e Telúrio. No entanto, como não
+                        foi possível agrupar todos os elementos químicos conhecidos, essa Lei foi descartada.
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1864 - PARAFUSO DE TELÚRIO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Alexandre Charcourtois fez uma nova tentativa de organização dos elementos químicos.
+                        Por sua vez, esse novo arranjo consistia em organizar, por ordem crescente de massa
+                        atômica, os elementos químicos conhecidos em espiral, como uma rosca de parafuso,
+                        a qual ficou conhecida como Parafuso de Telúrio. A base da construção de Charcourtois
+                        foi o oxigênio. Em sua matriz, ele conseguiu estabelecer propriedades semelhantes em
+                        elementos que ocupavam a mesma região da matriz. Entretanto, alguns elementos não
+                        apresentavam as mesmas propriedades e/ou características, portanto, essa nova clas
+                        sificação também foi descartada.
+                    </p>
+                </div>
+            </div>
+        
+            <!-- terceiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1864 - LEI DAS OITAVAS
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Ainda em 1864, John Newlands também organizou os elementos em função da ordem
+                        crescente de sua massa atômica. Além disso, ele enfatizou que o oitavo elemento possuía
+                        características semelhantes ao primeiro, e que essa característica era periódica. Assim,
+                        Newlands conseguiu organizar sete conjuntos de oito elementos, o qual denominou de
+                        Lei das Oitavas. Esse sistema foi o precursor da Tabela Periódica.
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Quarto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1869 - ORDEM CRESCENTE DE MASSA ATÔMICA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Dmitri Mendeleiev fez uma nova organização dos 63 elementos químicos conhecidos.
+                        Ao estudar separadamente suas propriedades, ele percebeu que, organizando os
+                        elementos pela massa, periodicamente as propriedades se repetiam. Assim, os elementos
+                        foram organizados em linhas horizontais, de tal forma que as propriedades se repetiam
+                        verticalmente. Mesmo assim, alguns elementos não respeitavam essa periodicidade, o
+                        que o fez questionar a organização por massa atômica.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quinto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1870 - RELAÇÃO VOLUME E MASSA ATÔMICA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Nessa data, outro cientista, Julius Lothar Meyer, encontrou semelhanças entre os ele
+                        mentos químicos, dessa vez a semelhança foi observada no volume atômico em relação
+                        à massa atômica, e classificou os elementos com propriedades semelhantes. Mas a te
+                        oria de Mendeleiev acabou ganhando maior destaque.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sexto acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    1913 - ORDEM CRESCENTE DE NÚMERO ATÔMICO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Henry Moseley organizou os elementos químicos de acordo com seu número atômico e
+                        conseguiu identificar com mais clareza a regularidade das propriedades dos elementos
+                        químicos. Logo, as sequências horizontais foram denominadas de períodos e as verticais
+                        de famílias ou grupos, que são aquelas que apresentam as propriedades semelhantes.
+                        Além disso, as famílias também apresentavam configuração eletrônica semelhante.
+                    </p>
+                    <p>
+                        Após a classificação de Mosely, Glenn Theodore Seaborg identificou novos elementos
+                        químicos.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <br>
+    </section>
+    <section class="secao2" id="secao2">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                2. A TABELA PERIÓDICA
+            </h1>
+        </div>
+        <p>
+            A Tabela Periódica atual pode ser observada na Figura 1, na qual são classificados os elementos químicos
+            de acordo com o número atômico crescente.
+        </p>
+        <p>
+            Além disso, no quadrado de Lítio, observe em destaque as informações que o elemento apresenta.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 1</strong>.</span> Tabela Periódica atual</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765297072/fig1_xypjux.png"
+                    alt="">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Batista ([s.d.], n.p.).</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta a Tabela Periódica dos Elementos Químicos em sua versão atualizada,
+                organizada em grupos (colunas) e períodos (linhas). Cada elemento está representado por uma célula contendo seu
+                número atômico, símbolo químico, nome e massa atômica. A legenda indica a classificação por cores: metais alcalinos
+                (laranja), metais alcalino-terrosos (amarelo); metais de transição (rosa), lantanídeos (azul-celeste), actinídeos
+                (lilás),
+                outros metais (cinza-azulado), outros metais, (verde-água), ametais ou não metais (verde-claro), halogênios (azul-cla
+                ro) e gases nobres (azul-escuro) Acima, em destaque ampliado, apresenta as informações do elemento químico lítio
+                (Li), explicando os dados que aparecem em cada célula. A tabela também inclui as séries dos lantanídeos e actinídeos
+                na parte inferior, separadas por convenção gráfica para facilitar a visualização geral dos demais grupos.
+            </p>
+        </section>
+        <br>
+        <br>
+        <p style="text-align:center;">
+            <span
+                style="text-align: left; line-height: 2.5em; font-size:1rem; display:inline-block; padding:20px 30px; border:2px solid #015A42; border-radius:10px; background-color: #FFF; max-width: 600px; width: 80%;">
+                ▸ O elemento químico é identificado pelo seu símbolo. <br>
+                ▸ Logo embaixo dele está seu nome. <br>
+                ▸ No canto superior esquerdo está o número atômico. <br>
+                ▸ Por fim, no canto superior direito, há sua massa atômica, que é a média das
+                massas atômicas dos isótopos.
+            </span>
+        </p>
+        <br>
+        <p>
+            A distribuição fez com que os átomos com características iguais estivessem agrupados na Tabela Periódica
+            (Rozenberg, 2002), como podemos observar na Figura 1. Deslize pelas setas para entender:
+        </p>
+        <br>
+        <section class="slider-texto-container tema-roxo" data-slider-id="2">
+            <!-- conteúdo do slider 2 -->
+            <div class="slider-texto-wrapper">
+                <div class="slide-texto ativo">
+                    <p class="conteudo-texto">
+                        Na Família 1A estão agrupados os metais alcalinos (com exceção do hidrogênio).
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Na Família 2B estão os metais alcalinos terrosos.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Na Família B, em azul, estão os metais de transição externa.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Em rosa e vermelho estão os metais de transição interna, sendo os primeiros da série dos
+                        lantanídios e os segundos da série dos actinídeos.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que aparecem em roxo são considerados outros metais representativos.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Aqueles que estão em verde, da Família A, são conhecidos como semimetais.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que estão em verde escuro e em azul claro são os não metais.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos F, Cl, Br e I também são não metais, mas recebem o nome de halogênios.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Por fim, os da última família A são os gases nobres, eles receberam esse nome por serem
+                        gases e conterem no último orbital completo, com 8 átomos.
+                    </p>
+                </div>
+            </div>
+        
+            <button class="seta-texto esquerda" onclick="mudarSlideTexto(this, -1)">&#10094;</button>
+            <button class="seta-texto direita" onclick="mudarSlideTexto(this, 1)">&#10095;</button>
+        
+            <div class="slider-texto-indicadores">
+            </div>
+        </section>
+        <br>
+        <p>
+            Essa condição dos gases nobres os torna muito estáveis e, assim, difíceis de reagir. No entanto, a única
+            exceção é o átomo de Hélio, pois ele tem apenas dois elétrons, sendo distribuição da seguinte maneira:
+        </p>
+        <p>$$ He &rarr; 1s^2$$</p>
+        <p>
+            Logo, ele tem o orbital completo e, portanto, é estável. Por isso, o Hélio está na coluna dos gases estáveis.
+        </p>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                2.1 A MASSA ATÔMICA
+            </h1>
+        </div>
+        <p>
+            Você já aprendeu que a massa atômica é a soma do número de prótons e do número de nêutrons.
+            Consequentemente, se somarmos números inteiros, o resultado precisa ser um número inteiro. Mas se você
+            observar na Tabela Periódica, para a maioria dos elementos químicos, o valor da massa atômica não é um
+            número inteiro. Isso acontece, pois, na Tabela Periódica é apresentada a média ponderada dos isótopos.
+            Lembre-se que os isótopos são os mesmos elementos químicos com massas diferentes. A média é ponderada,
+            pois considera o quanto há disponível daquele isótopo na natureza (Kotz, 2023). Veja um exemplo a seguir:
+        </p>
+
+        <br>
+        <div class="quadro-problema">
+            <div class="topo">
+                <p style="text-align:justify;">
+                    No caso do Cloro há dois isótopos estáveis de cloro:
+                </p>
+                <p style="text-align:justify;">
+                    &rarr; O Cloro com massa 35, com abundância de 77,35%;
+                </p>
+                <p style="text-align:justify;">
+                    &rarr; O Cloro com massa 37, com abundância de 22,65 %.
+                </p>
+                <p style="text-align:justify;">
+                    A média ponderada é calculada pela somatória da multiplicação da massa do elemento
+                    vezes sua abundância:
+                </p>
+                <div class="math-wrapper">
+                <p style="text-align:center;">
+                    \( \large m_{cl} = 35.0,7735 + 37 .0,2265 = 35,453 \ u\)
+                </p>
+                <p style="text-align:justify;">
+                    A massa atômica representa \(1/12\) da massa de um isótopo do carbono
+                    \(12 (^{12}C)\). Logo, \( 1 \ u = 1,66054.10^{-24} \ g  \).
+                </p>
+                </div>
+            </div>
+        </div>
+        <br>
+        <p>
+            Ainda está com dúvida? Assista a este vídeo com mais um exemplo explicativo.
+        </p>
+        <br>
+        <div class="video-play-wrapper">
+            <div class="video-play-btn" data-video="https://drive.google.com/file/d/1Jfm7ggMKY5Nh2bSBqNMPBr70_hxofIgO/preview"
+                onclick="openVideoModal(this)">
+                <i class='bx bx-play'></i>
+            </div>
+            <div class="video-play-text">Clique para assistir</div>
+        </div>
+        
+        </div>
+        <!-- Modal com o vídeo -->
+        <div id="videoModal" class="video-modal" onclick="closeVideoModal()">
+            <div class="video-content" onclick="event.stopPropagation()">
+                <i class="bx bxs-x-circle close-btn" onclick="closeVideoModal()"></i>
+                <iframe id="videoIframe" width="800" height="450" src="" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        <br>
+    </section>
+    <section class="secao1" id="secao3">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                3. OS ORBITAIS E OS NÚMEROS QUÂNTICOS
+            </h1>
+        </div>
+        <p>
+            A Tabela Periódica classifica os elementos químicos de acordo com o número atômico crescente, desse modo,
+            a distribuição crescente dos elétrons nas camadas. Os elementos químicos são classificados em duas famílias
+            gerais, a Família A e a Família B. Ao longo do texto, veremos as diferenças entre elas (Both, 2018).
+        </p>
+        <p>
+            As linhas são conhecidas como <b>períodos</b> e indicam a <b>camada</b> mais externa que apresenta um elétron. Veja:
+        </p>
+        <br>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p style="text-align:justify;">
+                    Na família A, ela corresponde ao último elétron distribuído, pois a camada mais externa
+                    é a mais energética. Na família B não, então, é preciso verificar na distribuição eletrônica
+                    a camada mais externa, que é diferente da mais energética.
+                </p>
+                <div class="figura-container-reduzida">
+                    <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765298276/tabela_sn1_x92yyv.png"
+                        alt="">
+                </div>
+                <p style="text-align:justify;">
+                    Por sua vez, as colunas representam as famílias e o subnível que o último elétron distribuído
+                    se encontra. As famílias A representam os orbitais s e p, já as famílias B representam os
+                    orbitais d e f
+                </p>
+            </div>
+        </div>
+        <br>
+        <p>
+            A Família A possui 8 subclassificações, de Família 1A até a família 8A. Vamos ver como ficam os orbitais
+            em todas as colunas da Família A? Deslize pelas setas para ler:
+        </p>
+        <br>
+        <section class="slider-texto-container tema-green" data-slider-id="2">
+            <!-- conteúdo do slider 2 -->
+            <div class="slider-texto-wrapper">
+                <div class="slide-texto ativo">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital s¹ estão agrupados na Família 1A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital s² estão agrupados na Família 2A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital s²p¹ estão agrupados na Família 3A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital s²p² estão agrupados na Família 4A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital s²p³ estão agrupados na Família 5A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital \( s^2p^4 \) estão agrupados na Família 6A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital \( s^2p^5 \) estão agrupados na Família 7A;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os átomos com último elétron distribuído no orbital \( s^2p^6 \) estão agrupados na Família 8A.
+                    </p>
+                </div>
+                
+            </div>
+        
+            <button class="seta-texto esquerda" onclick="mudarSlideTexto(this, -1)">&#10094;</button>
+            <button class="seta-texto direita" onclick="mudarSlideTexto(this, 1)">&#10095;</button>
+        
+            <div class="slider-texto-indicadores">
+            </div>
+        </section>
+        <br>
+        <p>
+            Repare que somando os elétrons da camada mais externa na distribuição eletrônica da Família A, é
+            possível identificar o número da família. Segundo a regra do octeto, os elementos químicos da Família 8A
+            são os átomos mais estáveis por conterem o orbital completo, com oito elétrons.
+        </p>
+        <p>
+            A família B possui uma configuração um pouco diferente, deslize pelas setas para ler. Tem algumas dicas
+            de como memorizar a qual Família B pertence pela distribuição eletrônica. Não para todos, como na
+            Família A, mas para a maioria. Deslize pelas setas:
+        </p>
+        <br>
+        <section class="slider-texto-container tema-green" data-slider-id="2">
+            <!-- conteúdo do slider 2 -->
+            <div class="slider-texto-wrapper">
+                <div class="slide-texto ativo">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital d¹, tem distribuição final s²d¹,
+                        pertencem à família 3B (2+1);
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital d², tem distribuição final s²d²,
+                        pertencem à família 4B (2+2);
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital d³, tem distribuição final s²d³,
+                        pertencem à família 5B (2+3);
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital \( d^4 \), tem distribuição final \( s^2d^4 \),
+                        pertencem à família 6B (2+4);
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital \( d^5 \), tem distribuição final
+                        \( s^2d^5 \), pertencem à família 7B (2+5);
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído nos orbitais \( d^6 \), \( d^7 \) ou \( d^8 \) pertencem à
+                        família 8B;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital \( d^9 \) pertencem à família 1B;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Os elementos que possuem o último elétron distribuído no orbital \( d^{10} \) pertencem à família 2B.
+                    </p>
+                </div>
+        
+            </div>
+        
+            <button class="seta-texto esquerda" onclick="mudarSlideTexto(this, -1)">&#10094;</button>
+            <button class="seta-texto direita" onclick="mudarSlideTexto(this, 1)">&#10095;</button>
+        
+            <div class="slider-texto-indicadores">
+            </div>
+        </section>
+        <br>
+        <p>
+            Esses elementos são chamados de <b>metais de transição simples ou externa</b>. Os elementos de transição
+            interna, representados na Figura 1 pelas cores azul \( (Z = 57 \ a \ 71 ) \) e roxa \( (Z = 89 \ a \ 103 ) \), são conhecidos
+            como metais de transição interna e todos esses possuem última distribuição de elétron no subnível f.
+        </p>
+        <p>
+            O número da linha dos elementos da família B corresponde à camada mais externa, não à mais energética. Veja:
+        </p>
+        <br><br>
+        <div class="caixa-dupla">
+            <div class="caixa-conteudo">
+                Por exemplo, se o último elétron distribuído está em 3d, teve a distribuição da
+                camada 4s, portanto, ele pertence ao 4 período da Tabela Periódica.
+            </div>
+        </div>
+        <br><br>
+        <p>
+            A figura a seguir apresenta essa representação.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 2</strong>.</span> Tabela periódica com Famílias e Períodos</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765299032/fig2_pdnnbn.png" alt=""
+                    style="width: 90%; max-width: 100%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem mostra um modelo esquemático da Tabela Periódica destacando os blocos de subníveis eletrônicos
+                (s, p, d e f), as famílias numeradas com notação IA a VIIIA e IIIB a IIB, e os períodos numerados de 1 a 7 no eixo
+                vertical. À esquerda,
+                os blocos s estão indicados em azul com os subníveis s¹ e s², enquanto o bloco d está ao centro com subníveis de d¹ a
+                d¹⁰ em verde,
+                correspondendo aos metais de transição externa. À direita, os elementos do bloco p aparecem com os subníveis p¹ a p⁶,
+                também em
+                verde. Na coluna da família IIIB, nas duas últimas linhas, está o bloco f, indicado com uma pintura azul e indicada por
+                uma seta azul
+                pontilhada apontando a letra f em verde, representando os lantanídeos e actinídeos. O esquema facilita a visualização
+                das famílias
+                (colunas) e períodos (linhas), além da distribuição eletrônica dos elementos com base em seus subníveis mais
+                energéticos.
+            </p>
+        </section>
+        <br>
+        <p>
+            Deslize pelas setas para ver alguns exemplos:
+        </p>
+        <br>
+        <section class="slider-texto-container tema-green" data-slider-id="2">
+            <!-- conteúdo do slider 2 -->
+            <div class="slider-texto-wrapper">
+                <div class="slide-texto ativo">
+                    <p class="conteudo-texto">
+                        Em qual período e família estão localizados o átomo de hidrogênio e de lítio?
+                    </p>
+                    <p class="conteudo-texto">
+                        $$ H (Z = 1) \Rightarrow 1s^1$$
+                    </p>
+                    <p class="conteudo-texto">
+                        Logo, período 1 e família 1A.
+                    </p>
+                    <p class="conteudo-texto">
+                        $$ Li (Z = 3) \Rightarrow 1s^2 2s^1$$
+                    </p>
+                    <p class="conteudo-texto">
+                        Portanto, período 2 e família 1A.
+                    </p>
+                    <p class="conteudo-texto">
+                        Eles pertencem à mesma coluna (família), mas em linhas (períodos) diferentes.
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        Veja um exemplo da família B com o Escândio \( (Z = 21)\).
+                    </p>
+                    <p class="conteudo-texto">
+                        $$ Sc \Rightarrow 2s^2 \ 2s^2 \ 2p^6 \ 3s^2 \ 3p^6 \ 4s^2 \ 3d^1 $$
+                    </p>
+                    <p class="conteudo-texto">
+                        O último elétron distribuído é o da camada 3d, que é a mais energética. No entanto, a camada
+                        mais externa é a 4s. Assim, esse elemento pertence ao período 4. Como ele termina em d,
+                        pertence à Famíla B. Somando os elétrons dos últimos dois subníveis, tem-se o número 3,
+                        portanto, a família é a IIIB.
+                    </p>
+                    
+                </div>
+            </div>
+            
+        
+            <button class="seta-texto esquerda" onclick="mudarSlideTexto(this, -1)">&#10094;</button>
+            <button class="seta-texto direita" onclick="mudarSlideTexto(this, 1)">&#10095;</button>
+        
+            <div class="slider-texto-indicadores">
+            </div>
+        </section>
+        <br>
+        <p>
+            Além dos números, os grupos da Família A receberam nomes específicos. A seguir apresentamos a relação
+            dos números dos grupos indicados na Figura 2 e dos nomes das famílias aos quais eles pertencem.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Tabela 1</strong>.</span> Nomes dos grupos da família A.</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765299627/tabela_1_lv7aju.png" alt=""
+                    style="width: 70%; max-width: 90%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                Na tabela estão listados as famílias e os respectivos grupos da Tabela Periódica. A
+                tabela está dividida em duas seções, cada uma contendo duas colunas com os títulos "Família" e "Grupo".
+                Na primeira seção, consta que a Família IA corresponde aos Metais Alcalinos, a Família IIA aos Metais
+                Alcalinos Terrosos, a coluna IIIA à Família do Boro e a Família IVA à Família do Carbono. Na segunda
+                seção, a Família VA é associada à Família do Nitrogênio, a Família VIA aos Calcogênios, a Família VII aos
+                Halogênios e a Família VIIIA aos Gases Nobres.
+            </p>
+        </section>
+        <br>
+    </section>
+    <section class="secao2" id="secao4">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                4. PROPRIEDADE PERIÓDICAS DOS ELEMENTOS QUÍMICOS
+            </h1>
+        </div>
+        <p>
+            A distribuição dos átomos na Tabela Periódica em função dos números atômicos proporcionou que, numa mesma
+            linha (período), os átomos apresentassem a mesma quantidade de camadas eletrônicas (mesmo período) e na
+            mesma coluna (família), eles apresentem a mesma configuração eletrônica do último elétron distribuído. Essas
+            semelhanças possibilitaram que os átomos com características semelhantes estivessem agrupados, como visto
+            anteriormente. Além dessas características, outras propriedades foram observadas, vejamos a seguir.
+        </p>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                4.1 VARIAÇÃO DO RAIO ATÔMICO
+            </h1>
+        </div>
+        <p>
+            Uma vez que os elétrons estão em constante movimento dentro dos orbitais, o raio atômico é difícil de ser
+            determinado. No entanto, o raio atômico é definido em função de dois fatores: do <b>número de camadas</b> e
+            da <b>carga nuclear</b>.
+        </p>
+        <p>
+            Nesse sentido, sabe-se que <b>quanto maior a carga, maior a força de atração</b>. Assim, <b>quanto maior
+            o número de elétrons, maior o número de prótons</b> e, portanto, <b>maior a força de atração</b>. Quando
+            consideramos um mesmo período (camada), quanto maior o número atômico, maior será a atração, o que
+            implica em um menor tamanho do raio. Dessa forma, pode-se dizer que, dentro de um mesmo período, o
+            raio atômico cresce da direita para esquerda na Tabela Periódica (Chang, 2010).
+        </p>
+        <p>
+            Entretanto, quando consideramos uma mesma família, com camadas diferentes, há um outro efeito: a
+            <b>blindagem</b>. Nas camadas mais externas, há uma diminuição da força de atração devido às camadas interiores.
+            Desse modo, em uma mesma família, quanto maior o número de camadas, maior o tamanho do átomo.
+        </p>
+        <br><br>
+        <div class="caixa-dupla">
+            <div class="caixa-conteudo">
+                Em um mesmo período na Tabela Periódica, o raio atômico cresce da direita para
+                a esquerda. Em uma mesma família na Tabela Periódica, o raio atômico cresce de
+                cima para baixo.
+            </div>
+        </div>
+        <br>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 3</strong>.</span> Crescimento do Raio Atômico na Tabela Periódica</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765301273/fig3_kjllzh.png" alt=""
+                    style="width: 90%; max-width: 100%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta o contorno da Tabela Periódica com setas azuis indicativas do
+                crescimento do raio atômico. Uma seta horizontal aponta da direita para a esquerda ao longo de um período,
+                enquanto uma seta vertical aponta de cima para baixo ao longo de um grupo. Ambas as setas convergem em
+                direção ao elemento frâncio (Fr), localizado no canto inferior esquerdo da Tabela, sugerindo que esse ele
+                mento possui o maior raio atômico. No centro da imagem está escrito "CRESCIMENTO DO RAIO ATÔMICO",
+                acompanhando a direção das setas.
+            </p>
+        </section>
+        <br>
+        <p>
+            E se você precisar comparar o tamanho de alguns átomos, ou colocar na ordem crescente sem saber qual
+            é o elemento químico, e sua posição na Tabela Periódica, tendo apenas os números atômicos? Assista a
+            este vídeo para descobrir:
+        </p>
+        <br>
+        <div class="video-play-wrapper">
+            <div class="video-play-btn" data-video="https://drive.google.com/file/d/1L0MCmVSB-ob_1Va7ZZzhIyHj0MZI2hFS/preview"
+                onclick="openVideoModal(this)">
+                <i class='bx bx-play'></i>
+            </div>
+            <div class="video-play-text">Clique para assistir</div>
+        </div>
+        
+        </div>
+        <!-- Modal com o vídeo -->
+        <div id="videoModal" class="video-modal" onclick="closeVideoModal()">
+            <div class="video-content" onclick="event.stopPropagation()">
+                <i class="bx bxs-x-circle close-btn" onclick="closeVideoModal()"></i>
+                <iframe id="videoIframe" width="800" height="450" src="" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        <br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                4.2 ENERGIA DE IONIZAÇÃO
+            </h1>
+        </div>
+        <p>
+            A energia de ionização é definida como a energia necessária para remover um elétron de um átomo
+            isolado no estado gasoso. Logo, <b>quanto mais distante do núcleo estiver o elétron, maior o efeito
+            de blindagem</b> e, portanto, <b>mais fácil será retirar o elétron</b>. Assim, o tamanho do átomo e a energia de
+            ionização são inversamente proporcionais (Chang, 2010). A Figura 4 apresenta esse esquema.
+        </p>
+        <br><br>
+        <div class="caixa-dupla">
+            <div class="caixa-conteudo">
+                Em um mesmo período na Tabela Periódica, a energia de ionização aumenta da
+                esquerda para a direita, já em uma mesma família, de baixo para cima.
+            </div>
+        </div>
+        <br><br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 4</strong>.</span> Crescimento da Energia de Ionização.</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765302061/fig4_wbwrbu.png" alt=""
+                    style="width: 90%; max-width: 100%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta o contorno da Tabela Periódica com setas azuis indicando o crescimento da ener
+                gia de ionização. Uma seta horizontal aponta da esquerda para a direita ao longo de um período, enquanto outra seta
+                vertical aponta de baixo para cima ao longo de um grupo. Ambas convergem para o canto superior direito da Tabela, sugerindo que
+                os elementos localizados nessa região possuem os maiores valores de energia de ionização. No centro da imagem, está escrito
+                "CRESCIMENTO DA ENERGIA DE IONIZAÇÃO", acompanhando a direção das setas.
+            </p>
+        </section>
+        <br>
+        <p>
+            Conforme a Figura 4, os gases nobres são aqueles com maior energia de ionização, pois eles são estáveis
+            na última camada e tendem a não perder elétrons. Os metais alcalinos e alcalinos terrosos possuem
+            menores energia de ionização, logo, tendem a perder elétrons mais facilmente.
+        </p>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                4.3 AFINIDADE ELETRÔNICA
+            </h1>
+        </div>
+        <p>
+            A afinidade eletrônica é a facilidade de um átomo neutro no estado gasoso receber um elétron. Assim,
+            <b>quanto menor o tamanho do átomo, mais fácil ele receberá um elétron</b>, pois a atração pelo núcleo
+            é maior. Portanto, a afinidade é inversamente proporcional ao tamanho do átomo (Chang, 2010), como
+            você pode observar na Figura 5.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 5</strong>.</span> Crescimento da Afinidade Eletrônica.</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765302131/fig5_jnmfwp.png" alt=""
+                    style="width: 90%; max-width: 100%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta o contorno da Tabela Periódica com duas setas azuis que indicam
+                a direção do crescimento da afinidade eletrônica. Uma seta horizontal percorre a base da Tabela, apontando da
+                esquerda para a direita ao longo dos períodos, e uma seta vertical se projeta da parte inferior para a parte su
+                perior ao longo dos grupos. Ambas as setas convergem para o canto superior direito da Tabela, destacando a
+                região onde os elementos apresentam maior afinidade eletrônica. A inscrição "CRESCIMENTO DA AFINIDADE
+                ELETRÔNICA" acompanha o sentido das setas no interior da imagem.
+            </p>
+        </section>
+        <br><br>
+        <div class="caixa-dupla">
+            <div class="caixa-conteudo">
+                Em um mesmo período na Tabela Periódica, a afinidade eletrônica aumenta da
+                esquerda para a direita, já em uma mesma família, de baixo para cima.
+            </div>
+        </div>
+        <br><br>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                4.4 ELETRONEGATIVIDADE
+            </h1>
+        </div>
+        <p>
+            A Eletronegatividade representa a capacidade de um átomo de atrair um elétron em uma ligação química.
+            Assim, os átomos com menor raio têm maior eletronegatividade. A Figura 6 apresenta a relação da
+            eletronegatividade na Tabela Periódica. Nesse contexto, como os gases nobres não participam da reação, o
+            átomo mais eletronegativo é o Flúor, pois só existe eletronegatividade em ligações de compostos diferentes.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 6</strong>.</span> Crescimento da Eletronegatividade.</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765302270/fig6_ijblby.png" alt=""
+                    style="width: 90%; max-width: 100%; display: block; margin: 0 auto;">
+            </div>
+            <br>
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pela autora.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem mostra o contorno da Tabela Periódica com duas setas azuis que representam o crescimento da eletronegativi
+                dade. A seta horizontal parte da extremidade esquerda e aponta para a direita ao longo da base da Tabela, indicando o
+                aumento da eletronegativi
+                dade nos períodos. A seta vertical sobe do canto inferior até o topo da Tabela, apontando para cima, sugerindo o aumento
+                desse valor nos grupos.
+                Ambas se dirigem ao canto superior direito, evidenciando que os elementos localizados nessa região possuem maior
+                eletronegatividade. A expres
+                são"CRESCIMENTO DA ELETRONEGATIVIDADE" está posicionada no centro inferior da imagem.
+            </p>
+        </section>
+        <br><br>
+        <div class="caixa-dupla">
+            <div class="caixa-conteudo">
+                Em um mesmo período na Tabela Periódica, a eletronegatividade aumenta da
+                esquerda para a direita, e em uma mesma família, de baixo para cima.
+            </div>
+        </div>
+        <br><br>
+        <p>
+            Por sua vez, os elementos químicos mais eletronegativos são F > O > N > Cl > Br > I etc. Uma maneira
+            simples de lembrar a ordem dos 3 elementos mais eletronegativos é juntá-los, formando a palavrinha FON.
+        </p>
+    </section>
+    <section class="secao1" id="secao5">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                5. RESOLUÇÃO DE PROBLEMAS
+            </h1>
+        </div>
+        <br>
+        <!-- Aplicando a correção nos cálculos problemáticos -->
+        <div class="quadro-problema">
+            <div class="topo">
+                <p><strong>1.</strong>
+                    Por meio da distribuição eletrônica, identifique a qual período e família pertencem os seguintes elementos:
+                </p>
+                <p>
+                    $$ _{47}Ag; \ _{9}F \ e \ _{12}Mg .$$
+                </p>
+        
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong>
+                    Para resolver essa questão, é necessário lembrar que o número atômico indica o número de
+                    elétrons de um átomo neutro. A partir disso, fazemos a distribuição eletrônica e analisamos dois pontos:
+                </p>
+                <p class="item-recuado">
+                    <b>▸</b> Período: é o número da camada mais externa com elétrons.
+                </p>
+                <p class="item-recuado">
+                    <b>▸</b> Família: depende do subnível (s, p, d ou f) onde a distribuição termina.
+                </p>
+                <p>
+                    \(_{47}\)Ag (Prata)
+                </p>
+                <p>
+                    Distribuição eletrônica:
+                </p>
+                <div class="math-wrapper">
+                <p>
+                    $$ _{47}Ag - 1s^2 \ 2s^2 \ 2p^6 \ 3s^2 \ 3p^6 \ 4s^2 \ 3d^{10} \ 4p^6 \ 5s^2 \ 4d^{10} $$
+                </p>
+                </div>
+                <p>
+                    A distribuição termina em subnível d, indicando que é um elemento de transição externa. A camada mais
+                    externa ocupada é a quinta (5s²), portanto, o período é 5. Como há 10 elétrons no subnível d, isso indica
+                    que pertence à família IB.
+                </p>
+                <br>
+                <p>
+                    <b>Resposta</b>: Prata &rarr; 5º período, família IB.
+                </p>
+                <p>
+                    \( _{9}F \) (Flúor)
+                </p>
+                <p>
+                    Distribuição eletrônica:
+                </p>
+                <p>\( _{9}F - 1s^2 \ 2s^2 \ 2p^6 \)</p>
+                <p>
+                    A camada mais externa é a segunda, logo o período é 2. Somando os elétrons da camada de valência
+                    (2s² + 2p⁵), temos 7 elétrons família VIIA (halogênios).
+                </p>
+                <br>
+                <p>
+                    <b>Resposta</b>: Flúor &rarr; 2º período, família VIIA
+                </p>
+                <p>
+                    \( _{12}Mg \) (Magnésio)
+                </p>
+                <p>
+                    Distribuição eletrônica:
+                </p>
+                <p>\( _{12}Mg -1s^2 \ 2s^2 \ 2p^6 \ 3s^2 \)</p>
+                <p>
+                    A camada mais externa é a terceira (3s²), então o período é 3.
+                </p>
+                <p>
+                    Com 2 elétrons na camada de valência, o magnésio está na família IIA (metais alcalino-terrosos).
+                </p>
+                <br>
+                <p>
+                    <b>Resposta</b>: Magnésio &rarr; 3º período, família IIA
+
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>2.</strong>
+                    Qual elemento químico está no 5º período e família 7A?
+                </p>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong>
+                    Para resolver essa questão, é importante entender o que significam período e família na
+                    Tabela Periódica:
+                </p>
+                <p>
+                    O período corresponde ao número da camada de energia mais externa ocupada por elétrons. Ele é
+                    representado pelas linhas horizontais da Tabela.
+                </p>
+                <p>
+                    A família 7A agrupa os halogênios, elementos que têm 7 elétrons na camada de valência e se localizam
+                    na penúltima coluna do lado direito.
+                </p>
+                <p>
+                    Agora, basta localizar o 5º período (quinta linha) e, dentro dele, encontrar o elemento pertencente à família
+                    7A.
+                </p>
+                <p>
+                    Ao cruzar essas informações na Tabela Periódica, encontramos o Iodo (I).
+                </p>
+                <br>
+                <p>
+                    <b>Resposta</b>: O elemento é o Iodo (I).
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>3.</strong> Observe a distribuição eletrônica a seguir e identifique qual o elemento químico que a possui.
+                </p>
+                <div class="math-wrapper">
+                <p>
+                    $$ 1s^2 \ 2s^2 \ 2p^6 \ 3s^2 \ 3p^6 \ 4s^2 \ 3d^{10} \ 4p^6 \ 5s^2 \ 4d^{10} \ 5p^{6} \ 6s^2 \ 4f^{14} \ 5d^{10} $$
+                </p>
+                </div>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong>
+                    Para identificar o elemento químico com base em sua distribuição eletrônica, o primeiro passo
+                    é localizar a camada de valência, ou seja, o nível de energia mais alto com elétrons.
+                </p>
+                <p>
+                    Neste caso, o maior nível é o 6s², o que indica que o elemento pertence ao 6º período da Tabela Periódica.
+                </p>
+                <p>
+                    Agora, olhamos como a distribuição termina: 5d¹⁰. Isso significa que o último subnível a ser preenchido
+                    está no orbital d, o que nos leva a uma família B (de transição).
+                </p>
+                <p>
+                    Com a distribuição finalizando em d¹⁰, sabemos que se trata de um elemento da família IIB.
+                </p>
+                <p>
+                    Consultando a Tabela Periódica, encontramos o elemento do 6º período e da família IIB com essa
+                    configuração: o mercúrio (Hg).
+                </p><br>
+                <p>
+                    <b>Resposta</b>: O elemento é o mercúrio (Hg).
+                </p>
+            </div>
+        </div>
+        
+        <div class="quadro-problema">
+            <div class="topo">
+                <p>
+                    <strong>4.</strong> Qual a massa atômica do Neônio cujos isótopos e abundância aparecem na tabela a seguir:
+                </p>
+                <div class="figura-container-reduzida">
+                    <img class="zoomable" style="max-width: 35%; width: 35%;" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1765303376/tabela_sn2_hfcks8.png" alt="">
+                </div>
+            </div>
+            <div class="resolucao">
+                <p><strong>Resolução:</strong>
+                    Para calcular a massa atômica de um elemento químico que possui isótopos, utilizamos a média
+                    ponderada das massas dos isótopos, levando em consideração suas respectivas abundâncias relativas.
+                </p>
+                <p>
+                    Vamos multiplicar a massa de cada isótopo por sua abundância (em forma decimal), somando os resultados:
+                </p>
+                <div class="math-wrapper">
+                <p>
+                    $$ m_{Ne} = (0,9087 \ \times \ 20 + 0,0026 \ \times \ 21 + 0,087 \ \times \ 22) $$
+                </p>
+                </div>
+                <p>
+                    Efetuando os cálculos:
+                </p><br>
+                <p class="item-recuado">
+                    <b>▸ \( 0,9087 \times 20 = 18,174\)</b> 
+                </p>
+                <p class="item-recuado">
+                    <b>▸ \( 0,0026 \times 21 = 0,0546\)</b> 
+                </p>
+                <p class="item-recuado">
+                    <b>▸ \( 0,0887 \times 22 = 1,9514\)</b> 
+                </p><br>
+                <p>
+                    Agora somamos:
+                </p>
+                <p>
+                    $$ 18,174 + 0,0546 + 1,9514 = 20,180 $$
+                </p>
+                <br>
+                <p>
+                    <b>Resposta</b>: A massa atômica do neônio é \(20,180 \ u \).
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Seção Conclusão -->
+    <section id="conclusao" class="conclusao">
+        <!-- Conteúdo -->
+        <div class="conteudo-conclusao">
+            <div class="caixa-texto">
+                <h1 class="titulo-conclusao">CONCLUSÃO</h1>
+                <p>
+                    Chegando até aqui, você já percebeu que a Tabela Periódica é uma aliada importante para quem estuda
+                    Química. Com ela, conseguimos prever o comportamento dos elementos, entender como se ligam, identificar
+                    padrões e até antecipar como podem reagir. Isso só é possível porque sua organização respeita critérios
+                    bem definidos, como o número atômico e a distribuição dos elétrons. Com o tempo, essas informações se
+                    tornam cada vez mais familiares e práticas de usar.
+                </p>
+                <p>
+                    Mais do que memorizar nomes ou fórmulas, o importante é saber como encontrar as respostas certas
+                    quando precisar. Ao compreender a lógica por trás da Tabela, você ganha autonomia para resolver questões
+                    e interpretar situações químicas com mais confiança. A Tabela Periódica é um recurso confiável que está
+                    sempre à disposição para ajudar em sua formação científica.
+                </p>
+    
+            </div>
+        </div>
+        <div id="download" class="download-section">
+            <a href="https://drive.google.com/uc?export=download&id=1w9td_IWT7IRyjLFrxT2oe5P6VVDSASBX" class="download-btn">
+                Baixar PDF <i class="fas fa-download"></i> <!-- Ícone de download -->
+            </a>
+        </div>
+    </section>
+    <!-- Seção Referências -->
+    <section id="referencias" class="referencias">
+        <!-- Conteúdo -->
+        <div class="conteudo-referencias">
+            <div class="caixa-texto">
+                <h1 class="titulo-referencias">REFERÊNCIAS</h1>
+    
+                <p>BOTH, Josemere. <strong>Química geral e inorgânica.</strong> Porto Alegre: SAGAH, 2018.
+                    E-book. p.129. ISBN 9788595026803. Disponível na Minha Biblioteca.
+                    Acesso em: 18 jul. 2025.
+                </p>
+    
+                <p>CHANG, Raymond. <strong>Química geral.</strong> 4. ed. Porto Alegre: ArtMed, 2010.
+                    E-book. p.219. ISBN 9788563308177. Disponível na Minha Biblioteca.
+                    Acesso em: 18 jul. 2025.
+                </p>
+    
+                <p>KOTZ, John C.; TREICHEL, Paul M.; TOWNSEND, John R.; ET.AL.
+                    <strong>Química Geral e Reações Químicas v.1.</strong> 4. ed. Porto Alegre:
+                    +A Educação - Cengage Learning Brasil, 2023. E-book. p.279. ISBN 9786555584516.
+                    Disponível na Minha Biblioteca. Acesso em: 18 jul. 2025.
+                </p>
+    
+                <p>LIRA, J. C. L. <strong>História da Tabela Periódica.</strong> Info Escola, [s.d.].
+                    Disponível em:
+                    <a href="https://www.infoescola.com/quimica/historia-da-tabela-periodica/" target="_blank">
+                        https://www.infoescola.com/quimica/historia-da-tabela-periodica/
+                    </a>.
+                    Acesso em: 28 jul. 2025.
+                </p>
+    
+                <p>ROZENBERG, Izrael M. <strong>Química geral.</strong> São Paulo: Editora Blucher, 2002.
+                    E-book. p.1. ISBN 9788521215646. Disponível na Minha Biblioteca.
+                    Acesso em: 28 jul. 2025.
+                </p>
+    
+            </div>
+        </div>
+    </section>
+    <!-- Seção com os créditos e ficha técnica -->
+    <section class="ficha-tecnica">
+        <p>CASA NOSSA SENHORA DA PAZ – AÇÃO SOCIAL FRANCISCANA, PROVÍNCIA FRANCISCANA DA <br>
+            IMACULADA CONCEIÇÃO DO BRASIL – ORDEM DOS FRADES MENORES</p>
+        <br>
+        <p><strong>GESTOR DO CENTRO DE INOVAÇÃO E SOLUÇÕES EDUCACIONAIS - CISE</strong>
+            Franklin Portela Correia</p>
+    
+        <p><strong>COORDENADORA DO PROGRAMA DE ATUALIZAÇÃO</strong>
+            Flávia Cristina Franco de Lima Rosa</p>
+    
+        <p><strong>SUPERVISORA EDUCACIONAL</strong>
+            Juliane Cristine Batista</p>
+    
+        <p><strong>DESIGNER INSTRUCIONAL</strong>
+            Ana Angelica Miranda Ramos</p>
+    
+        <p><strong>PROJETO GRÁFICO</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DIAGRAMADORES</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DESENVOLVEDOR</strong>
+            Pedro Vinicius Pires de Oliveira Dias</p>
+    
+        <p><strong>PRODUTOR AUDIOVISUAL</strong>
+            Cassio Martins de Carvalho</p>
+    
+        <p><strong>EDIÇÃO DE VÍDEOS</strong>
+            Diogo Lefort Silva<br>
+            Rafael da Silva Oliveira<br>
+            Hugo Henrique Ferreira da Silva</p>
+    
+        <br><br>
+        <p><span class="paragraforeduzido">
+                © 2026 Universidade São Francisco<br>
+                Avenida São Francisco de Assis, 218<br>
+                CEP 12916-900 – Bragança Paulista/SP
+        </p></span>
+    </section>
+    <footer class="footer">
+        <p>Copyright © de Universidade São Francisco</p>
+        <hr class="footer-divider">
+        <span class="fonte-menor">Todos os direitos reservados. Este ebook ou
+            qualquer parte dele não pode ser reproduzido ou usado em quaisquer formas (eletrônico,
+            gravação, fotocópia, distribuição pela Internet ou outros) sem autorização
+            expressa, por escrito, da <strong>Universidade São Francisco.</strong></span>
+    </footer>
+    <script>
+        // Navbar
+            document.querySelector('.menu-toggle').addEventListener('click', () => {
+                const menu = document.querySelector('.navbar ul');
+                const icons = document.querySelectorAll('.menu-toggle i'); // Seleciona ambos os ícones
+
+                menu.classList.toggle('show'); // Alterna a visibilidade do menu
+
+                // Alterna entre o ícone de abrir (menu) e o ícone de fechar (x)
+                icons[0].style.display = icons[0].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de menu
+                icons[1].style.display = icons[1].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de fechar
+            });
+            // Fechar o menu ao clicar em um link
+            const links = document.querySelectorAll('.navbar ul li a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    const menu = document.querySelector('.navbar ul');
+                    const icons = document.querySelectorAll('.menu-toggle i');
+
+                    // Fecha o menu ao clicar no link
+                    menu.classList.remove('show');
+                    icons[0].style.display = 'block'; // Exibe o ícone de menu
+                    icons[1].style.display = 'none'; // Esconde o ícone de fechar
+                });
+            });
+            // Captura o elemento navbar
+            const navbar = document.querySelector('.navbar');
+
+            // Função que altera a opacidade da navbar
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { // Quando o scroll for maior que 50px
+                    navbar.style.backgroundColor = 'rgba(159, 67, 190, 0.8)'; // Opacidade 80%
+                } else {
+                    navbar.style.backgroundColor = '#9F43BE'; // Cor original sem transparência
+                }
+            });
+
+            function abrirModal(src) {
+                document.getElementById('imagem-ampliada').src = src;
+                document.getElementById('modal-imagem').classList.add('ativo');
+                atualizarContador();
+                atualizarPontos();
+            }
+
+            function fecharModal() {
+                document.getElementById('modal-imagem').classList.remove('ativo');
+            }
+
+            function navegarModal(direcao) {
+                indiceModal = (indiceModal + direcao + imagensModal.length) % imagensModal.length;
+                document.getElementById('imagem-ampliada').src = imagensModal[indiceModal];
+                atualizarContador();
+                atualizarPontos();
+            }
+
+            function atualizarContador() {
+                document.getElementById('contador-modal').textContent = `${indiceModal + 1} / ${imagensModal.length}`;
+            }
+
+            function atualizarPontos() {
+                const container = document.getElementById('pontos-modal');
+                container.innerHTML = '';
+                imagensModal.forEach((_, i) => {
+                    const ponto = document.createElement('span');
+                    if (i === indiceModal) ponto.classList.add('ativo');
+                    ponto.addEventListener('click', () => {
+                        indiceModal = i;
+                        document.getElementById('imagem-ampliada').src = imagensModal[i];
+                        atualizarContador();
+                        atualizarPontos();
+                    });
+                    container.appendChild(ponto);
+                });
+            }
+
+            // Cria o container lightbox
+            const lightbox = document.createElement("div");
+            lightbox.classList.add("lightbox");
+            document.body.appendChild(lightbox);
+
+            let scale = 1; // nível de zoom
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            document.querySelectorAll(".zoomable").forEach(img => {
+                img.addEventListener("click", () => {
+                    const imgClone = document.createElement("img");
+                    imgClone.src = img.src;
+                    imgClone.alt = img.alt;
+                    imgClone.style.objectFit = "contain"; // garante que abre ajustada
+                    imgClone.style.maxWidth = "100%";
+                    imgClone.style.maxHeight = "100%";
+
+                    lightbox.innerHTML = "";
+                    lightbox.appendChild(imgClone);
+                    lightbox.style.display = "flex";
+                    scale = 1;
+                    translateX = translateY = 0;
+                    updateTransform(imgClone);
+
+                    // Mensagem de dica
+                    const hint = document.createElement("div");
+                    hint.classList.add("lightbox-hint");
+                    hint.innerText = "Use a roda do mouse para dar zoom e arraste para mover";
+                    lightbox.appendChild(hint);
+
+                    // Remove a dica após 4s
+                    setTimeout(() => {
+                        if (hint && hint.parentNode) {
+                            hint.remove();
+                        }
+                    }, 4000);
+
+                    // Zoom com scroll
+                    imgClone.addEventListener("wheel", e => {
+                        e.preventDefault();
+                        scale += e.deltaY * -0.001;
+                        scale = Math.min(Math.max(1, scale), 5); // limite de zoom
+                        updateTransform(imgClone);
+                    });
+
+                    // Arrastar imagem
+                    imgClone.addEventListener("mousedown", e => {
+                        isDragging = true;
+                        startX = e.clientX - translateX;
+                        startY = e.clientY - translateY;
+                        lightbox.style.cursor = "grabbing";
+                    });
+
+                    window.addEventListener("mousemove", e => {
+                        if (!isDragging) return;
+                        translateX = e.clientX - startX;
+                        translateY = e.clientY - startY;
+                        updateTransform(imgClone);
+                    });
+
+                    window.addEventListener("mouseup", () => {
+                        isDragging = false;
+                        lightbox.style.cursor = "grab";
+                    });
+                });
+            });
+
+            // Fecha clicando fora da imagem
+            lightbox.addEventListener("click", e => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = "none";
+                }
+            });
+
+            // Função para aplicar zoom + movimento
+            function updateTransform(img) {
+                img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            }
+
+        document.querySelectorAll('.slider-texto-container').forEach(initSliderTexto);
+
+            function initSliderTexto(container) {
+                const slides = container.querySelectorAll('.slide-texto');
+                const indicatorsContainer = container.querySelector('.slider-texto-indicadores');
+
+                indicatorsContainer.innerHTML = ''; // Limpa indicadores anteriores
+
+                // Cria os dots dinamicamente
+                slides.forEach((_, index) => {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot-texto');
+                    dot.onclick = () => mostrarSlide(index);
+                    indicatorsContainer.appendChild(dot);
+                });
+
+                const dots = container.querySelectorAll('.dot-texto');
+                let currentIndex = 0;
+
+                function mostrarSlide(index) {
+                    slides.forEach(slide => slide.classList.remove('ativo'));
+                    dots.forEach(dot => dot.classList.remove('ativo'));
+
+                    currentIndex = (index + slides.length) % slides.length;
+
+                    slides[currentIndex].classList.add('ativo');
+                    dots[currentIndex].classList.add('ativo');
+                }
+
+                // Armazena a função no container para chamadas externas
+                container.mostrarSlideTexto = mostrarSlide;
+                container.getCurrentIndex = () => currentIndex;
+                mostrarSlide(0);
+            }
+
+            // Chamado pelos botões de seta
+            function mudarSlideTexto(button, direcao) {
+                const container = button.closest('.slider-texto-container');
+                const currentIndex = container.getCurrentIndex();
+                container.mostrarSlideTexto(currentIndex + direcao);
+            }
+
+            // Chamado pelos dots (não necessário, mas deixado por compatibilidade)
+            function irParaSlideTexto(dot, index) {
+                const container = dot.closest('.slider-texto-container');
+                container.mostrarSlideTexto(index);
+            }
+
+        document.querySelectorAll('.acordeon-header, .acordeon-headerb, .acordeon-headerc, .acordeon-headerd').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const isVisible = content.style.display === 'block';
+                    content.style.display = isVisible ? 'none' : 'block';
+                    const icon = header.querySelector('.acordeon-icon');
+                    if (icon) {
+                        icon.classList.toggle('bx-chevron-up', !isVisible);
+                        icon.classList.toggle('bx-chevron-down', isVisible);
+                    }
+                });
+            });
+
+            // Função para abrir o modal com o vídeo
+                function openVideoModal(element) {
+                    var videoModal = document.getElementById('videoModal');
+                    var iframe = document.getElementById('videoIframe');
+
+                    // Obtém o link do vídeo do atributo 'data-video' do ícone de play clicado
+                    var videoLink = element.getAttribute("data-video");
+
+                    // Define o src do iframe com o link do vídeo
+                    iframe.src = videoLink;
+
+                    // Exibe o modal
+                    videoModal.style.display = "flex";
+                }
+
+                // Função para fechar o modal
+                function closeVideoModal() {
+                    var videoModal = document.getElementById('videoModal');
+                    var iframe = document.getElementById('videoIframe');
+
+                    // Limpa o vídeo (remove a URL para evitar que o vídeo continue tocando)
+                    iframe.src = "";
+                    videoModal.style.display = "none";  // Fecha o modal
+                }
+
+                // Impede o fechamento do modal quando o clique for dentro do modal de vídeo
+                document.getElementById('videoModal').addEventListener('click', function (event) {
+                    // Apenas fecha o modal se o clique for fora da área de conteúdo (ou seja, na área preta)
+                    if (event.target === this) {
+                        closeVideoModal();
+                    }
+                });
+
+                (function () {
+                    function applyNoWrapToMathNodes(wrapper) {
+                        // aplica estilo direto (por segurança) nos nós inseridos pelo MathJax
+                        wrapper.querySelectorAll('mjx-container, .MathJax, .mjx-chtml, .MathJax_SVG').forEach(n => {
+                            n.style.display = 'inline-block';
+                            n.style.whiteSpace = 'nowrap';
+                            n.style.maxWidth = 'none';
+                            n.style.overflow = 'visible';
+                        });
+                    }
+
+                    function onMathReady() {
+                        document.querySelectorAll('.math-mobile-scroll').forEach(wrapper => {
+                            applyNoWrapToMathNodes(wrapper);
+                            // opcional: reset do scroll para esquerda (evita estar deslocado)
+                            wrapper.scrollLeft = 0;
+
+                            // observe inserções (caso MathJax re-renderize)
+                            if (!wrapper._mathObserver) {
+                                const mo = new MutationObserver(muts => {
+                                    applyNoWrapToMathNodes(wrapper);
+                                });
+                                mo.observe(wrapper, { childList: true, subtree: true });
+                                wrapper._mathObserver = mo;
+                            }
+                        });
+                    }
+
+                    // Tenta detectar MathJax v3/v2 e executar no momento correto
+                    if (window.MathJax) {
+                        // v3
+                        if (MathJax.typesetPromise) {
+                            // se já carregado, roda uma vez
+                            MathJax.typesetPromise().then(onMathReady).catch(() => onMathReady());
+                            // e observa globalmente (caso novos typesets ocorram)
+                            const orig = MathJax.typesetPromise.bind(MathJax);
+                            MathJax.typesetPromise = function () {
+                                return orig.apply(null, arguments).then(res => { onMathReady(); return res; });
+                            };
+                        } else if (MathJax.Hub) {
+                            // v2
+                            MathJax.Hub.Queue(function () { onMathReady(); });
+                            MathJax.Hub.Register.MessageHook("End Typeset", function () { onMathReady(); });
+                        } else {
+                            // fallback
+                            setTimeout(onMathReady, 300);
+                        }
+                    } else {
+                        // sem MathJax ainda: roda ao DOMContentLoaded e aguarda futuras inserções
+                        document.addEventListener('DOMContentLoaded', function () {
+                            setTimeout(onMathReady, 300);
+                        });
+                    }
+                })();
+    </script>
+</body>
+</html>
